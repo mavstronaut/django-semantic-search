@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Semantic Search{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'search/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'search:home' %}">
+      <span class="brand-mark" aria-hidden="true">◎</span> Semantic Search
+    </a>
+    <span class="tagline">Django · Postgres · pgvector · sentence embeddings</span>
+  </header>
+
+  {% if messages %}
+  <ul class="messages" role="status">
+    {% for message in messages %}<li class="message {{ message.tags }}">{{ message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    Hybrid retrieval: Postgres full-text search + pgvector cosine similarity, merged with reciprocal rank fusion.
+  </footer>
+</body>
+</html>

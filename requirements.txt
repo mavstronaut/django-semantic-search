@@ -1,8 +1,10 @@
+# Runtime dependencies, pinned. `pip install -r requirements.txt`
 Django==6.1.4
 django-environ==0.14.0
 psycopg[binary]==3.3.10
-sqlparse==0.6.1
+pgvector==0.5.1
+fastembed==0.10.0
 numpy==2.5.5
 pypdf==7.4.1
-spacy==3.8.21
-en_core_web_md @ https://github.com/explosion/spacy-models/releases/download/en_core_web_md-3.8.0/en_core_web_md-3.8.0-py3-none-any.whl
+whitenoise==6.12.0
+uvicorn==0.58.0

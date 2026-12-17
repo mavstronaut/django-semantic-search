@@ -1,0 +1,26 @@
+{% extends "search/base.html" %}
+
+{% block title %}{{ document.title }} · Semantic Search{% endblock %}
+
+{% block content %}
+<article class="document">
+  <p><a href="{% url 'search:home' %}">← Back to search</a></p>
+  <h1>{{ document.title }}</h1>
+  <p class="muted">
+    {{ document.get_content_type_display }}{% if document.source_name %} · {{ document.source_name }}{% endif %}
+    · {{ document.page_count }} page{{ document.page_count|pluralize }}
+    · {{ chunks|length }} chunk{{ chunks|length|pluralize }}
+    · embedded with {{ document.embedding_model }}
+  </p>
+  <p class="muted">This is how the document was split for search. Neighbouring chunks overlap by a sentence or two, so nothing is cut off mid-thought.</p>
+
+  <ol class="chunks">
+    {% for chunk in chunks %}
+    <li id="chunk-{{ chunk.pk }}" class="chunk">
+      <span class="chunk-label">Chunk {{ chunk.index }} · page {{ chunk.page_number }}</span>
+      <p>{{ chunk.text }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</article>
+{% endblock %}

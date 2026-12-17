@@ -1,103 +1,101 @@
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>NLP Document Hub</title>
-        <link rel="stylesheet" href="https://jsdelivr.net" />
-    </head>
-    <body>
-        <h1>📋 NLP Document Dashboard</h1>
+{% extends "search/base.html" %}
 
-        <h1>📋 NLP Document Dashboard</h1>
+{% block title %}{% if query %}{{ query }} · {% endif %}Semantic Search{% endblock %}
 
-        <!-- SECTION 1: INGESTION NOTIFICATION -->
-        <div
-            style="
-                background: #1a2332;
-                padding: 12px;
-                border-radius: 6px;
-                border-left: 4px solid #00d2ff;
-            "
-        >
-            💡 <strong>Document Ingestion Mode:</strong> To add massive .txt or
-            binary .pdf documents to your search index safely, run your
-            optimized terminal utility:
-            <code style="display: block; margin-top: 5px; color: #ffeb3b"
-                >python upload_doc.py /path/to/file.pdf "My Document
-                Title"</code
-            >
-        </div>
+{% block content %}
+<div class="layout">
+  <section class="search-column">
+    <form class="search-form" method="get" action="{% url 'search:home' %}" role="search">
+      <label class="visually-hidden" for="q">Ask a question</label>
+      <div class="search-box">
+        <input id="q" name="q" type="search" value="{{ query }}" maxlength="300"
+               placeholder="Ask in your own words, e.g. what can I cut on the laser" autofocus>
+        <button type="submit">Search</button>
+      </div>
+      <fieldset class="modes">
+        <legend class="visually-hidden">Search mode</legend>
+        {% for value, label in form.fields.mode.choices %}
+        <label class="mode{% if value == mode %} active{% endif %}">
+          <input type="radio" name="mode" value="{{ value }}"{% if value == mode %} checked{% endif %}>
+          {% if value == "hybrid" %}Hybrid{% elif value == "semantic" %}Meaning only{% else %}Keywords only{% endif %}
+        </label>
+        {% endfor %}
+      </fieldset>
+    </form>
 
-        <hr />
+    {% if query %}
+      <p class="result-meta">
+        {{ hits|length }} result{{ hits|length|pluralize }} for <strong>{{ query }}</strong>
+        {% if elapsed_ms is not None %}<span class="muted">in {{ elapsed_ms }} ms</span>{% endif %}
+      </p>
 
-        <hr />
+      {% for hit in hits %}
+      <article class="hit">
+        <header class="hit-header">
+          <a class="hit-title" href="{% url 'search:document' hit.document_id %}#chunk-{{ hit.chunk_id }}">{{ hit.document_title }}</a>
+          <span class="muted">page {{ hit.page_number }}</span>
+        </header>
+        <p class="snippet">{{ hit.snippet }}</p>
+        <footer class="badges">
+          {% if hit.similarity_percent is not None %}
+          <span class="badge similarity" title="Cosine similarity between the question and this passage">
+            <span class="bar" style="--value: {{ hit.similarity_percent }}%"></span>{{ hit.similarity_percent }}% similar
+          </span>
+          {% endif %}
+          {% if hit.semantic_match %}<span class="badge meaning">matched by meaning</span>{% endif %}
+          {% if hit.keyword_match %}<span class="badge keyword">matched keywords</span>{% endif %}
+        </footer>
+      </article>
+      {% empty %}
+      <div class="empty">
+        <p><strong>Nothing in these documents answers that.</strong></p>
+        <p class="muted">No passage was close enough in meaning, and none shared its keywords. Try other words, or upload a document that covers it.</p>
+      </div>
+      {% endfor %}
+    {% else %}
+      <section class="intro">
+        <h1>Search documents by what you mean, not only the words you type.</h1>
+        <p>Every document is split into overlapping, paragraph-sized chunks. Each chunk gets a sentence embedding stored in Postgres with pgvector, and Postgres full-text search indexes the same text. A query runs through both, and the two rankings are merged.</p>
+        <p class="muted">Try one of these against the demo handbook:</p>
+        <ul class="examples">
+          {% for example in examples %}
+          <li><a href="?q={{ example|urlencode }}">{{ example }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </section>
 
-        <!-- SECTION 2: THE HTML SEARCH BOX -->
-        <form method="GET" action="">
-            <label for="search_input"
-                ><strong>🔍 Search Documents via NLP:</strong></label
-            >
-            <div style="display: flex; gap: 10px">
-                <input
-                    type="text"
-                    id="search_input"
-                    name="q"
-                    value="{{ query }}"
-                    placeholder="Type a sentence... (e.g., show me linux instructions)"
-                    style="flex-grow: 1"
-                />
-                <button type="submit">Search</button>
-            </div>
-        </form>
+  <aside class="side-column">
+    {% if upload_form %}
+    <section class="panel">
+      <h2>Add a document</h2>
+      <form method="post" action="{% url 'search:upload' %}" enctype="multipart/form-data" class="upload-form">
+        {% csrf_token %}
+        <label for="id_file">PDF, Markdown or text file</label>
+        {{ upload_form.file }}
+        <label for="id_title">Title <span class="muted">(optional)</span></label>
+        {{ upload_form.title }}
+        <button type="submit">Upload and index</button>
+      </form>
+    </section>
+    {% endif %}
 
-        <!-- SECTION 3: DISPLAY METADATA & RESULTS -->
-        {% if query %}
-        <h3>
-            Database Matches Sorted by Relevance ({{ database_results|length }})
-        </h3>
-        {% if database_results %} {% for doc in database_results %}
-        <div
-            style="
-                background: #202b38;
-                padding: 15px;
-                border-radius: 8px;
-                margin-bottom: 15px;
-            "
-        >
-            <div
-                style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-bottom: 10px;
-                "
-            >
-                <h4 style="margin: 0; color: #00d2ff">
-                    📄 {{ doc.parent_title }} (Page {{ doc.page_number }})
-                </h4>
-                <span
-                    style="
-                        background: #00e676;
-                        color: #000;
-                        padding: 3px 8px;
-                        border-radius: 4px;
-                        font-weight: bold;
-                        font-size: 0.85em;
-                    "
-                >
-                    🎯 {{ doc.similarity_percentage }}% Match
-                </span>
-            </div>
-            <p style="margin: 0; font-size: 0.95em; line-height: 1.5">
-                {{ doc.content }}
-            </p>
-        </div>
-        {% endfor %} {% else %}
-        <p>
-            ❌ No conceptually relevant documents found in your Podman
-            container.
-        </p>
-        {% endif %} {% endif %}
-    </body>
-</html>
+    <section class="panel">
+      <h2>Indexed documents <span class="muted">({{ documents|length }})</span></h2>
+      {% if documents %}
+      <ul class="doc-list">
+        {% for document in documents %}
+        <li>
+          <a href="{{ document.get_absolute_url }}">{{ document.title }}</a>
+          <span class="muted">{{ document.get_content_type_display }} · {{ document.chunk_count }} chunk{{ document.chunk_count|pluralize }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted">No documents yet. Run <code>python manage.py load_demo_corpus</code>{% if upload_form %} or upload one{% endif %}.</p>
+      {% endif %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

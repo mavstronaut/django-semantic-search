@@ -1,0 +1,21 @@
+[project]
+name = "django-semantic-search"
+version = "1.0.0"
+description = "Hybrid semantic document search with Django, Postgres, pgvector and sentence embeddings."
+requires-python = ">=3.12"
+license = "MIT"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["search/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "SIM", "RUF"]
+# RUF012 flags every Django Meta list; those are never mutated.
+ignore = ["RUF001", "RUF012"]
