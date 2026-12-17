@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NLP Document Hub</title>
+        <link rel="stylesheet" href="https://jsdelivr.net" />
+    </head>
+    <body>
+        <h1>📋 NLP Document Dashboard</h1>
+
+        <h1>📋 NLP Document Dashboard</h1>
+
+        <!-- SECTION 1: INGESTION NOTIFICATION -->
+        <div
+            style="
+                background: #1a2332;
+                padding: 12px;
+                border-radius: 6px;
+                border-left: 4px solid #00d2ff;
+            "
+        >
+            💡 <strong>Document Ingestion Mode:</strong> To add massive .txt or
+            binary .pdf documents to your search index safely, run your
+            optimized terminal utility:
+            <code style="display: block; margin-top: 5px; color: #ffeb3b"
+                >python upload_doc.py /path/to/file.pdf "My Document
+                Title"</code
+            >
+        </div>
+
+        <hr />
+
+        <hr />
+
+        <!-- SECTION 2: THE HTML SEARCH BOX -->
+        <form method="GET" action="">
+            <label for="search_input"
+                ><strong>🔍 Search Documents via NLP:</strong></label
+            >
+            <div style="display: flex; gap: 10px">
+                <input
+                    type="text"
+                    id="search_input"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Type a sentence... (e.g., show me linux instructions)"
+                    style="flex-grow: 1"
+                />
+                <button type="submit">Search</button>
+            </div>
+        </form>
+
+        <!-- SECTION 3: DISPLAY METADATA & RESULTS -->
+        {% if query %}
+        <h3>
+            Database Matches Sorted by Relevance ({{ database_results|length }})
+        </h3>
+        {% if database_results %} {% for doc in database_results %}
+        <div
+            style="
+                background: #202b38;
+                padding: 15px;
+                border-radius: 8px;
+                margin-bottom: 15px;
+            "
+        >
+            <div
+                style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 10px;
+                "
+            >
+                <h4 style="margin: 0; color: #00d2ff">
+                    📄 {{ doc.parent_title }} (Page {{ doc.page_number }})
+                </h4>
+                <span
+                    style="
+                        background: #00e676;
+                        color: #000;
+                        padding: 3px 8px;
+                        border-radius: 4px;
+                        font-weight: bold;
+                        font-size: 0.85em;
+                    "
+                >
+                    🎯 {{ doc.similarity_percentage }}% Match
+                </span>
+            </div>
+            <p style="margin: 0; font-size: 0.95em; line-height: 1.5">
+                {{ doc.content }}
+            </p>
+        </div>
+        {% endfor %} {% else %}
+        <p>
+            ❌ No conceptually relevant documents found in your Podman
+            container.
+        </p>
+        {% endif %} {% endif %}
+    </body>
+</html>
