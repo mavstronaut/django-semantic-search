@@ -1,0 +1,40 @@
+{"id": "q01", "query": "can i stop paying while i'm away for the summer", "relevant": ["membership-tiers-and-billing"], "kind": "paraphrase", "note": "membership hold: up to three months a year at $5 per month"}
+{"id": "q02", "query": "is there a sliding scale for people short on cash", "relevant": ["membership-tiers-and-billing"], "kind": "paraphrase", "note": "Driftwood rate, $25 per month, no proof required"}
+{"id": "q03", "query": "is acrylic okay for etching", "relevant": ["laser-cutter-safety"], "kind": "paraphrase", "note": "doc calls it cast PMMA sheet / clear plastic panel, listed as approved"}
+{"id": "q04", "query": "where should used wiping cloths go after varnishing", "relevant": ["woodshop-and-dust-collection"], "kind": "paraphrase", "note": "oily rags go in the red self-closing can by the finishing booth"}
+{"id": "q05", "query": "old barn wood with nails, anything to check first", "relevant": ["woodshop-and-dust-collection"], "kind": "paraphrase", "note": "reclaimed lumber must be swept with the metal-detecting wand (hidden fasteners)"}
+{"id": "q06", "query": "am i allowed to repair a toaster here", "relevant": ["electronics-bench-and-soldering"], "kind": "paraphrase", "note": "mains-powered projects need steward sign-off and the isolation transformer"}
+{"id": "q07", "query": "where can i top up my drone batteries", "relevant": ["electronics-bench-and-soldering"], "kind": "paraphrase", "note": "lithium packs charge only in the fireproof pouch with the balance charger"}
+{"id": "q08", "query": "my print turned into a bird's nest of spaghetti", "relevant": ["3d-printer-queue"], "kind": "paraphrase", "note": "doc says tangled strands in mid-air: stop, clear plate, mark job failed"}
+{"id": "q09", "query": "can my ten year old daughter come with me", "relevant": ["guest-and-visitor-policy"], "kind": "paraphrase", "note": "under twelve only at Family Open Shop; under sixteen needs parent"}
+{"id": "q10", "query": "is my dog allowed inside", "relevant": ["guest-and-visitor-policy"], "kind": "paraphrase", "note": "only trained service animals; doc never says dog or pet"}
+{"id": "q11", "query": "could i throw a birthday party there", "relevant": ["room-and-equipment-reservations"], "kind": "paraphrase", "note": "Harbor Room private events, $30/hour members, 14 days notice"}
+{"id": "q12", "query": "i nicked my finger on a chisel, what now", "relevant": ["incident-and-injury-reporting"], "kind": "paraphrase", "note": "first aid for bleeding plus every minor injury goes on Form IR-7 within 24 hours"}
+{"id": "q13", "query": "can i take a drill home for the weekend", "relevant": ["tool-lending-library"], "kind": "paraphrase", "note": "lending library lists cordless drivers; Builder/Anchor may take items off the premises for seven days"}
+{"id": "q14", "query": "where can i leave my half-finished bookshelf for a few days", "relevant": ["storage-lockers-and-project-shelves"], "kind": "paraphrase", "note": "free work-in-progress shelf for up to seven days with a yellow tag"}
+{"id": "q15", "query": "how do i earn money teaching knitting", "relevant": ["classes-events-and-teaching"], "kind": "paraphrase", "note": "propose a course via Form CL-4; instructors keep 60% of fees"}
+{"id": "q16", "query": "how do i get my laptop online", "relevant": ["network-and-member-accounts"], "kind": "paraphrase", "note": "join TIDEWATER-MEMBERS wireless network with portal credentials"}
+{"id": "q17", "query": "where do i get form ir-7", "relevant": ["incident-and-injury-reporting"], "kind": "keyword", "note": "Form IR-7 injury report: front desk tray or Safety tab of portal"}
+{"id": "q18", "query": "who needs to sign form gv-2", "relevant": ["guest-and-visitor-policy"], "kind": "keyword", "note": "Form GV-2 visitor waiver, signed by every guest"}
+{"id": "q19", "query": "how far ahead is form cl-4 due", "relevant": ["classes-events-and-teaching"], "kind": "keyword", "note": "Form CL-4 course proposal, six weeks before proposed date"}
+{"id": "q20", "query": "passphrase for tidewater-guest", "relevant": ["network-and-member-accounts"], "kind": "keyword", "note": "printed on card at front desk, changes monthly (no secret in doc)"}
+{"id": "q21", "query": "can my laptop join tw-shopfloor", "relevant": ["network-and-member-accounts"], "kind": "keyword", "note": "tw-shopfloor is the wired machine segment; personal devices cannot join"}
+{"id": "q22", "query": "how many watts is kestrel", "relevant": ["laser-cutter-safety"], "kind": "keyword", "note": "Kestrel is the 60-watt laser cutter"}
+{"id": "q23", "query": "why was i charged $95", "relevant": ["woodshop-and-dust-collection"], "kind": "keyword", "note": "$95 for saw brake cartridge fired by conductive material without bypass mode"}
+{"id": "q24", "query": "dimensions and price of an l-xl locker", "relevant": ["storage-lockers-and-project-shelves"], "kind": "keyword", "note": "L-XL full-height floor locker, $25 per month"}
+{"id": "q25", "query": "how do i use the spoolboard", "relevant": ["3d-printer-queue"], "kind": "keyword", "note": "Spoolboard touchscreen/portal queue for the printers"}
+{"id": "q26", "query": "who qualifies for the driftwood rate", "relevant": ["membership-tiers-and-billing"], "kind": "keyword", "note": "Driftwood rate defined in membership doc; tool lending doc only mentions the tier name"}
+{"id": "q27", "query": "what are the staffed hours on weekends", "relevant": ["membership-tiers-and-billing"], "kind": "mixed", "note": "Saturday and Sunday 10:00 a.m. to 8:00 p.m."}
+{"id": "q28", "query": "how much does it cost to rent a locker", "relevant": ["storage-lockers-and-project-shelves"], "kind": "mixed", "note": "$8 / $14 / $25 per month by size"}
+{"id": "q29", "query": "which materials are forbidden in the laser cutter", "relevant": ["laser-cutter-safety"], "kind": "mixed", "note": "forbidden materials section"}
+{"id": "q30", "query": "how long can i borrow tools from the lending shelves", "relevant": ["tool-lending-library"], "kind": "mixed", "note": "seven-day loan, one renewal"}
+{"id": "q31", "query": "how much free filament do i get each month", "relevant": ["3d-printer-queue"], "kind": "mixed", "note": "200 grams of house PLA or PETG per month"}
+{"id": "q32", "query": "how do i reset my portal password", "relevant": ["network-and-member-accounts"], "kind": "mixed", "note": "Can't sign in? link, reset valid thirty minutes"}
+{"id": "q33", "query": "can i reserve the cnc router for four hours on saturday", "relevant": ["room-and-equipment-reservations"], "kind": "mixed", "note": "weekends are peak: two-hour limit for Goliath"}
+{"id": "q34", "query": "what should i do if the laser catches fire", "relevant": ["laser-cutter-safety", "incident-and-injury-reporting"], "kind": "mixed", "note": "laser doc: close lid, CO2 extinguisher, then report; incident doc: emergency steps and NM-3/IR-7 reporting"}
+{"id": "q35", "query": "best recipe for chocolate layer cake", "relevant": [], "kind": "none", "note": "no cooking content"}
+{"id": "q36", "query": "how do i contest a downtown parking ticket", "relevant": [], "kind": "none", "note": "no parking or traffic content"}
+{"id": "q37", "query": "can the makerspace help me file my tax return", "relevant": [], "kind": "none", "note": "no tax content; shares the word makerspace only"}
+{"id": "q38", "query": "is there a welding area for steel projects", "relevant": [], "kind": "none", "note": "no welding anywhere; steel appears only as the printer rack"}
+{"id": "q39", "query": "what time does the cafe serve lunch", "relevant": [], "kind": "none", "note": "no cafe; Build Night snacks are not a meal service"}
+{"id": "q40", "query": "do you sell gift cards for the holidays", "relevant": [], "kind": "none", "note": "no gift cards; December closure is unrelated"}
