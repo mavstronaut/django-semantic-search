@@ -1,0 +1,35 @@
+# One-command demo: docker compose up --build, then open http://localhost:8000
+# The defaults are for a local demo only. Set real secrets before exposing it anywhere.
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: semantic_search
+      POSTGRES_USER: semantic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-semantic}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U semantic -d semantic_search"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-demo-only-change-me}
+      DJANGO_DEBUG: "false"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      # The demo is served over plain http on localhost.
+      DJANGO_SECURE_COOKIES: "false"
+      DATABASE_URL: postgres://semantic:${POSTGRES_PASSWORD:-semantic}@db:5432/semantic_search
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

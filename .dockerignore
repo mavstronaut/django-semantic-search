@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.cache
+staticfiles
+media
+*.sqlite3
